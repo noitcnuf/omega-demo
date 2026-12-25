@@ -1,0 +1,109 @@
+{
+ "data": "d4e3917f17360c77",
+ "bindings": {
+  "n": {
+   "query": "slipped_total",
+   "row": "all",
+   "column": "customers",
+   "form": "count"
+  },
+  "d": {
+   "window": "d90",
+   "form": "count"
+  },
+  "s": {
+   "query": "slipped_total",
+   "row": "all",
+   "column": "shipped",
+   "form": "money"
+  },
+  "c": {
+   "query": "slipped",
+   "row": 26,
+   "column": "customer",
+   "form": "name",
+   "largest": "shipped"
+  },
+  "b": {
+   "query": "slipped",
+   "row": 26,
+   "column": "before",
+   "form": "days"
+  },
+  "w": {
+   "query": "slipped",
+   "row": 26,
+   "column": "now",
+   "form": "days"
+  },
+  "e": {
+   "query": "slipped",
+   "row": 26,
+   "column": "shipped",
+   "form": "money"
+  },
+  "c2": {
+   "query": "slipped",
+   "row": 2,
+   "column": "customer",
+   "form": "name",
+   "largest": "overdue"
+  },
+  "o": {
+   "query": "slipped",
+   "row": 2,
+   "column": "overdue",
+   "form": "money"
+  },
+  "t": {
+   "query": "slipped_total",
+   "row": "all",
+   "column": "overdue",
+   "form": "money"
+  },
+  "c3": {
+   "query": "slipped",
+   "row": 11,
+   "column": "customer",
+   "form": "name"
+  },
+  "z": {
+   "query": "slipped",
+   "row": 11,
+   "column": "overdue",
+   "form": "count"
+  }
+ },
+ "tr": {
+  "question": "Ödemesi aksayan müşterilere hâlâ mal gönderiyor muyuz?",
+  "short": "Evet. [[n|Beş]] müşterinin ödemesi bozuldu, son [[d|90]] günde onlara [[s|554 bin TL]] tutarında mal daha gitti. En çok mal [[c|Edirne Market 2]] adına çıktı: ortalama gecikmesi [[b|9]] günden [[w|35]] güne uzadı, [[e|181 bin TL]] tutarında yeni mal aldı.",
+  "actions": [
+   "Bu [[n|beş]] müşteriye yeni malı, gecikmiş faturaları ödenene dek peşin verin.",
+   "Önce [[c2|Samsun Market 1]] ile konuşun: gecikmiş borcu en yüksek olan o, [[o|106 bin TL]]."
+  ],
+  "unknown": [
+   "Ödemelerin neden geciktiği kayıtlarda yok.",
+   "Gecikmiş [[t|261 bin TL]] için verilmiş bir ödeme sözü kayıtlarda yok."
+  ],
+  "changes": [
+   "[[c3|Çorum Market 1]] için gecikmiş fatura tutarı [[z|sıfır]]. Sonraki faturalarını gününde öderse listeden çıkar.",
+   "Gecikmiş faturalar ödenirse peşin satış önerisi düşer."
+  ]
+ },
+ "en": {
+  "question": "Are we still shipping to customers who have stopped paying on time?",
+  "short": "Yes. [[n|Five]] customers have started to pay late, and [[s|TRY 554 thousand]] of new goods went to them in the last [[d|90]] days. The largest share went to [[c|Edirne Market 2]]: its average delay grew from [[b|9]] to [[w|35]] days while it took [[e|TRY 181 thousand]] of new goods.",
+  "actions": [
+   "Ship to these [[n|five]] only against cash until their overdue invoices are paid.",
+   "Talk to [[c2|Samsun Market 1]] first: it has the highest overdue debt, [[o|TRY 106 thousand]]."
+  ],
+  "unknown": [
+   "The records do not say why the payments slipped.",
+   "They hold no promise of payment for the overdue [[t|TRY 261 thousand]]."
+  ],
+  "changes": [
+   "[[c3|Çorum Market 1]] has [[z|zero]] overdue debt today. If it pays its next invoices on time, it leaves the list.",
+   "Once the overdue invoices are paid, the advice to sell for cash falls away."
+  ]
+ }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA demo: the records behind every figure</title>
+<meta name="description" content="Four questions of an invented company, answered. Tap a figure and see the records it comes from.">
+<meta property="og:title" content="OMEGA demo: the records behind every figure">
+<meta property="og:description" content="Four questions of an invented company, answered. Tap a figure and see the records it comes from.">
+<meta property="og:image" content="https://noitcnuf.github.io/omega-demo/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23123b35'/%3E%3Cpath d='M160 353v-39h33c-36-24-57-62-57-106 0-69 53-122 120-122s120 53 120 122c0 44-21 82-57 106h33v39h-88v-40c44-19 68-55 68-102 0-45-31-80-76-80s-76 35-76 80c0 47 24 83 68 102v40z' fill='%23f6f5f0'/%3E%3C/svg%3E">
+<style>
+:root {
+  --paper:#dadada; --card:#e6e6e6; --ink:#111; --muted:#404040; --line:#b6b6b6; --edge:#767676;
+  --green:#123b35; --mint:#b9e5c1; --mark:#ffe58a; --mark-on:#ffd21f; --wrong:#822619; --wrong-soft:#f0c9c1;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--paper);
+  line-height:1.5; color-scheme:only light;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-size:18px; overflow-wrap:anywhere; }
+button { font:inherit; color:inherit; cursor:pointer; }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+a { color:inherit; text-underline-offset:3px; }
+header { max-width:1180px; margin:auto; padding:18px 20px; display:flex; align-items:center; gap:12px; }
+header svg { width:36px; height:36px; flex:none; }
+header b { letter-spacing:.04em; }
+.languages { margin-left:auto; display:flex; border:1px solid var(--edge); border-radius:10px; overflow:hidden; }
+.languages button { border:0; background:none; min-width:52px; min-height:44px; }
+.languages button[aria-pressed=true] { background:var(--ink); color:#fff; }
+main { max-width:1180px; margin:auto; padding:12px 20px 80px; }
+h1 { font-size:clamp(30px, 5vw, 46px); line-height:1.12; letter-spacing:-.02em; margin:20px 0 14px; max-width:19ch; text-wrap:balance; }
+h2 { font-size:26px; line-height:1.2; letter-spacing:-.01em; margin:0 0 10px; text-wrap:balance; }
+h3 { font-size:18px; margin:26px 0 6px; }
+p { margin:0 0 14px; }
+.lead { max-width:62ch; color:var(--muted); }
+.work { display:grid; grid-template-columns:minmax(0, 1fr); gap:20px; margin-top:28px; align-items:start; }
+.questions { display:grid; gap:8px; margin:0 0 16px; }
+.questions button, .drafts button { text-align:left; background:none; border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:48px; }
+.questions button[aria-pressed=true], .drafts button[aria-pressed=true] { background:var(--green); border-color:var(--green); color:#fff; }
+.card { background:var(--card); border-radius:16px; padding:22px; }
+.answer { font-size:20px; line-height:1.6; }
+.card ul { margin:0; padding-left:20px; } .card li { margin:6px 0; }
+.figure { border:0; padding:1px 5px; margin:0 -1px; border-radius:5px; background:var(--mark); font-weight:600; text-align:left; }
+.figure:hover { background:var(--mark-on); }
+.figure[aria-pressed=true] { background:var(--mark-on); box-shadow:0 0 0 2px var(--ink); }
+.passed { display:inline-block; background:var(--mint); border-radius:8px; padding:3px 10px; font-size:15px; margin:14px 0 0; }
+.evidence dl { display:grid; grid-template-columns:auto 1fr; gap:4px 18px; margin:0 0 18px; }
+.evidence dt { color:var(--muted); } .evidence dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; font-size:16px; overflow-wrap:normal; font-variant-numeric:tabular-nums; }
+th { text-align:left; color:var(--muted); font-weight:400; } th, td { padding:7px 14px 7px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+th.n, td.n { text-align:right; } td { white-space:nowrap; } td:nth-child(2) { font-weight:600; } tfoot td { font-weight:600; border-bottom:0; } tr.on td { background:var(--mark); }
+th:last-child, td:last-child { padding-right:4px; }
+details { margin-top:16px; } summary { cursor:pointer; min-height:32px; }
+pre { background:var(--paper); border-radius:10px; padding:14px; overflow-x:auto; font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; margin:8px 0 0; }
+.link { background:none; border:0; padding:8px 0; text-decoration:underline; text-underline-offset:3px; }
+section { margin-top:72px; }
+.drafts { display:grid; gap:8px; }
+.spoiled mark { background:var(--wrong-soft); padding:1px 4px; border-radius:4px; }
+.refusal { margin-top:18px; border-top:1px solid var(--line); padding-top:14px; color:var(--wrong); }
+.refusal b { display:block; }
+.film { display:grid; gap:24px; }
+video { width:100%; max-width:340px; border-radius:22px; display:block; background:var(--green); }
+footer { margin-top:72px; border-top:1px solid var(--line); padding-top:22px; color:var(--muted); max-width:70ch; }
+.close { display:none; }
+@media (min-width:940px) {
+  .work { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:28px; }
+  .evidence { position:sticky; top:20px; max-height:calc(100vh - 40px); overflow:auto; }
+  .broken { display:grid; grid-template-columns:minmax(0, 300px) minmax(0, 1fr); gap:28px; align-items:start; }
+  .film { grid-template-columns:340px minmax(0, 1fr); gap:40px; align-items:center; }
+}
+@media (max-width:939px) {
+  .evidence:not(.open) { display:none; }
+  .evidence.open { position:fixed; z-index:5; inset:auto 0 0; max-height:72vh; overflow:auto; border-radius:18px 18px 0 0; box-shadow:0 -10px 40px rgba(0,0,0,.28); padding-top:12px; }
+  .evidence.open .close { display:block; margin-left:auto; }
+  .broken .drafts { margin-bottom:16px; }
+}
+@media (max-width:939px) and (prefers-reduced-motion:no-preference) { .evidence.open { animation:up .22s ease-out; } @keyframes up { from { transform:translateY(24px); opacity:.4; } } }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#123b35"/><path d="M160 353v-39h33c-36-24-57-62-57-106 0-69 53-122 120-122s120 53 120 122c0 44-21 82-57 106h33v39h-88v-40c44-19 68-55 68-102 0-45-31-80-76-80s-76 35-76 80c0 47 24 83 68 102v40z" fill="#f6f5f0"/><circle cx="380" cy="380" r="16" fill="#b9e5c1"/></svg>
+  <b>OMEGA</b>
+  <div class="languages" role="group" aria-label="Language / Dil"><button type="button" data-language="tr">TR</button><button type="button" data-language="en">EN</button></div>
+</header>
+<main id="main"></main>
+<script>
+const DATA = "__DATA__";
+const T = {
+  tr: {
+    title: 'OMEGA demo: her sayının arkasındaki kayıt',
+    h1: 'Bir sayıya dokunun, arkasındaki kayıtlar açılsın',
+    lead: c => `Aşağıdaki dört soruyu uydurma bir ambalaj toptancısının yöneticisi soruyor. Şirketin ${c.invoice} faturası, ${c.payment} ödemesi ve ${c.purchase} alışı var. Müşteriler ve tutarlar da uydurma.`,
+    actions: 'Ne yapılabilir', unknown: 'Bilinmeyenler', changes: 'Yanıtı ne değiştirir', passed: 'Dokuz kuralın hepsinden geçti',
+    written: 'Yazılan', holds: 'Kayıtlarda', again: 'İkinci sayım', behind: 'Arkasındaki kayıtlar', total: 'Toplam', more: n => `${n} kayıt daha göster`,
+    query: 'Sorgu', close: 'Kapat', rank: 'Sıralama', rows: 'Sorgunun satırları', window: (a, b) => `Bu, sorunun baktığı süre: ${a} sonrasından ${b} sonuna kadar.`,
+    ratio: 'Hesap', same: 'aynı', until: d => `Veri: ${d} sonuna kadar`,
+    brokenHead: 'Yanlış bir yanıtı ne durdurur',
+    broken: 'Altı taslak bilerek bozuldu; her birinde tek bir şey yanlış. Yöneticinin önüne hiçbiri çıkmaz, her birini bir kural geri çevirir.',
+    refused: 'Geri çevrildi', wrote: 'yazılan', but: 'kayıt',
+    limit: 'Bu kurallar sayıları, adları ve birkaç sözcüğü okur; cümlenin anlamını okumaz. Doğru sayılardan çıkarılmış yanlış bir sonuç buradan geçer. Üründe bu yüzden yanıtı ayrıca bağımsız bir okuyucu denetler.',
+    filmHead: 'Ürünün kendisi', film: 'Videodaki ekranlar OMEGA’nın gerçek ekranları; firma, ürünler ve sayılar kurgu. Yönetici nakit ve stok hakkında iki soru soruyor, üçüncüsünü OMEGA kendisi açıyor.',
+    foot: 'Bu sayfa ürünün kodu değil. OMEGA’nın kanıt düzenini göstermek için uydurma verilerle sıfırdan yazılmış küçük bir örnek. Yanıt metinleri Claude ile yazıldı, burada canlı bir model çalışmıyor. Sayılar ve geri çevirmeler, kodun çalışmasından geliyor.',
+    code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn',
+  },
+  en: {
+    title: 'OMEGA demo: the records behind every figure',
+    h1: 'Tap a figure and see the records behind it',
+    lead: c => `The manager of an invented packaging wholesaler asks the four questions below. The company has ${c.invoice} invoices, ${c.payment} payments and ${c.purchase} purchases. Its customers and amounts are invented too.`,
+    actions: 'What can be done', unknown: 'Not known', changes: 'What would change this', passed: 'Passed all nine rules',
+    written: 'Written', holds: 'In the records', again: 'Second count', behind: 'The records behind it', total: 'Total', more: n => `Show ${n} more records`,
+    query: 'Query', close: 'Close', rank: 'Ranking', rows: 'The rows of the query', window: (a, b) => `This is the period the question looks at: after ${a}, up to the end of ${b}.`,
+    ratio: 'Calculation', same: 'the same', until: d => `Data up to the end of ${d}`,
+    brokenHead: 'What stops a wrong answer',
+    broken: 'Six drafts were spoiled on purpose, each with one thing wrong. None of them reaches the manager: a rule turns each one back.',
+    refused: 'Refused', wrote: 'written', but: 'records',
+    limit: 'These rules read figures, names and a few words. They do not read what a sentence means, so a wrong conclusion made of right figures would pass. That is why the product also has an independent reader check each answer.',
+    filmHead: 'The product itself', film: 'The screens in the video are OMEGA’s real screens, in Turkish; the company, the products and the figures are invented. The manager asks two questions, on cash and on stock, and OMEGA raises the third one itself.',
+    foot: 'This page is not the product’s code. It is a small example, written from scratch on invented data, to show how OMEGA handles evidence. The answers were written with Claude and no model runs here. The figures and the refusals come from running the code.',
+    code: 'Code and tests', who: 'Neşet Özeren on LinkedIn',
+  },
+};
+const COLUMNS = {
+  tr: { record: 'Kayıt', day: 'Tarih', due: 'Vade', amount: 'Tutar', boxes: 'Koli', price: 'Satış', cost: 'Alış', customer: 'Müşteri', product: 'Ürün', before: 'Önce (gün)', now: 'Şimdi (gün)', shipped: 'Giden mal', overdue: 'Gecikmiş', value: 'Tutar', last_sale: 'Son satış', sales: 'Satış sayısı', loss: 'Fark', last_year: '2025', this_year: '2026', last_order: 'Son sipariş', last_autumn: 'Geçen sonbahar (koli)', drop_: 'Azalış' },
+  en: { record: 'Record', day: 'Date', due: 'Due', amount: 'Amount', boxes: 'Boxes', price: 'Sold at', cost: 'Bought at', customer: 'Customer', product: 'Product', before: 'Before (days)', now: 'Now (days)', shipped: 'Shipped', overdue: 'Overdue', value: 'Value', last_sale: 'Last sale', sales: 'Sales', loss: 'Gap', last_year: '2025', this_year: '2026', last_order: 'Last order', last_autumn: 'Last autumn (boxes)', drop_: 'Drop' },
+};
+const RULES = {
+  tr: { matches: 'Yazılan sayı, kayıttaki sayı değil.', largest: '“En çok” denen müşteri en çok alan değil.', bound: 'Bu sayının kaynağı yok.', no_invented_cause: 'Kayıtlar ne olduğunu tutar, nedenini tutmaz. Hiçbir kayıt bu nedeni göstermiyor.', says_what_it_does_not_know: '“Bilinmeyenler” bölümü boş olamaz.', same_data: 'Yanıt, bugünkü kayıtlarla yazılmamış.' },
+  en: { matches: 'The figure written is not the figure in the records.', largest: 'The customer named as the largest is not the largest.', bound: 'This figure has no source.', no_invented_cause: 'The records hold what happened, not why. None of them shows this cause.', says_what_it_does_not_know: 'The part on what is not known may not be empty.', same_data: 'The answer was not written on today’s records.' },
+};
+const ORDER = ['record', 'customer', 'product', 'day', 'due', 'boxes', 'price', 'cost', 'before', 'now', 'sales', 'last_sale', 'last_order', 'last_year', 'this_year', 'last_autumn', 'overdue', 'loss', 'value', 'shipped', 'amount'];
+const LIRA = new Set(['shipped', 'overdue', 'value', 'loss', 'price', 'cost']);
+const state = { language: (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en', answer: Object.keys(DATA.answers)[0], figure: 's', draft: 0 };
+try { const saved = localStorage.getItem('omega-demo-language'); if (saved in T) state.language = saved; } catch { /* storage is a convenience */ }
+const asked = new URLSearchParams(location.search).get('lang'); if (asked in T) state.language = asked;
+
+const el = (tag, set = {}, ...children) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(set)) k.startsWith('on') ? node.addEventListener(k.slice(2), v) : k.startsWith('aria-') ? node.setAttribute(k, v) : v === true ? node.setAttribute(k, '') : v !== false && v != null && node.setAttribute(k, v);
+  node.append(...children.flat().filter(c => c != null)); return node;
+};
+const locale = () => state.language === 'tr' ? 'tr-TR' : 'en-GB';
+const number = v => v.toLocaleString(locale(), { maximumFractionDigits: 1 });
+const lira = v => state.language === 'tr' ? `${number(v)} TL` : `TRY ${number(v)}`;
+const day = v => new Date(`${v}T12:00:00Z`).toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const shortDay = v => new Date(`${v}T12:00:00Z`).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const isDay = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
+const shown = (column, v, money) => v == null ? '' : isDay(v) ? shortDay(v) : typeof v === 'number' ? (money || LIRA.has(column) ? lira(v) : number(v))
+  : state.language === 'tr' ? v.replace(/^invoice /, 'fatura ').replace(/^stock count$/, 'depo sayımı') : v;
+
+/* A sentence with its [[id|words]] marks; `make` turns one mark into a node. */
+const sentence = (text, make) => text.split(/(\[\[[a-z0-9_]+\|[^\]|]+\]\])/).map(part => {
+  const m = part.match(/^\[\[([a-z0-9_]+)\|([^\]|]+)\]\]$/); return m ? make(m[1], m[2]) : part;
+});
+
+function table(columns, rows, { money, on, total } = {}) {
+  const T0 = COLUMNS[state.language], numeric = c => rows.some(r => typeof r[c] === 'number');
+  const line = r => el('tr', { class: on && r.id === on ? 'on' : null }, columns.map(c => el('td', { class: numeric(c) ? 'n' : null }, shown(c, r[c], money && c === 'amount'))));
+  const body = el('tbody', {}, rows.slice(0, 12).map(line));
+  const node = el('table', {}, el('thead', {}, el('tr', {}, columns.map(c => el('th', { class: numeric(c) ? 'n' : null, scope: 'col' }, T0[c] || c)))), body,
+    total == null ? null : el('tfoot', {}, el('tr', {}, el('td', {}, T[state.language].total), el('td', { class: 'n' }, money ? lira(total) : number(total)), el('td', { colspan: Math.max(1, columns.length - 2) }))));
+  const wrap = el('div', {}, el('div', { class: 'scroll' }, node));
+  if (rows.length > 12) { const b = el('button', { type: 'button', class: 'link', onclick: () => { body.append(...rows.slice(12).map(line)); b.remove(); } }, T[state.language].more(rows.length - 12)); wrap.append(b); }
+  return wrap;
+}
+
+/* The columns of a table: what the row is, then the figure in question, then the rest. */
+const columnsOf = (rows, key) => { const all = ORDER.filter(c => rows.some(r => r[c] != null)); return [...new Set([all[0], ...(all.includes(key) ? [key] : []), ...all])]; };
+const find = (rows, key) => rows.find(r => r.id === key);
+function evidence() {
+  const t = T[state.language], answer = DATA.answers[state.answer], b = answer.bindings[state.figure], box = el('div');
+  const part = answer[state.language], all = [part.short, ...part.actions, ...part.unknown, ...part.changes].join(' ');
+  const written = (all.match(new RegExp(`\\[\\[${state.figure}\\|([^\\]|]+)`)) || [])[1];
+  const facts = pairs => el('dl', {}, pairs.flatMap(([a, v]) => [el('dt', {}, a), el('dd', {}, v)]));
+  if (b.window) { box.append(facts([[t.written, written]]), el('p', {}, t.window(day(DATA.windows[b.window]), day(DATA.date)))); return box; }
+  const s = DATA.sources[b.query], row = find(s.rows, b.row), again = find(s.again, b.row), value = row[b.column], money = LIRA.has(b.column);
+  const say = v => isDay(v) ? day(v) : typeof v === 'number' ? (money ? lira(v) : number(v)) : v;
+  if (b.of) {
+    const o = DATA.sources[b.of.query], whole = find(o.rows, b.of.row)[b.of.column];
+    box.append(facts([[t.written, written], [t.ratio, `${number(value)} ÷ ${number(whole)} = ${number(100 * value / whole)}%`], [t.again, t.same]]));
+  } else box.append(facts([[t.written, written], [t.holds, say(value)], [t.again, `${say(again[b.column])} ✓`]]));
+  const base = DATA.sources[b.query.replace(/_total$/, '')];
+  if (b.query.endsWith('_total')) {                       // a total: the rows it is the total of
+    const counted = !(b.column in base.rows[0]), column = counted ? null : b.column, columns = columnsOf(base.rows, column);
+    box.append(el('h3', {}, t.behind), table(columns, base.rows, { total: counted ? null : base.rows.reduce((n, r) => n + r[column], 0), money: LIRA.has(column) }));
+  } else if (b.form === 'name' || s.sum !== b.column && b.query !== 'autumn') {
+    const rows = b.largest ? [...s.rows].sort((x, y) => y[b.largest] - x[b.largest]) : s.rows, last = b.largest || b.column;
+    box.append(el('h3', {}, b.largest ? t.rank : t.rows), table(columnsOf(rows, last), rows, { on: b.row }));
+  } else {
+    let records = s.behind[String(b.row)]; const column = b.query === 'autumn' ? b.column : 'amount';
+    if (column !== 'amount') records = records.map(({ amount, ...r }) => ({ ...r, drop_: amount }));
+    box.append(el('h3', {}, t.behind), table(columnsOf(records, column), records, { money: LIRA.has(s.sum), total: records.reduce((n, r) => n + r[column], 0) }));
+  }
+  box.append(el('details', {}, el('summary', {}, t.query), el('pre', {}, s.sql)));
+  return box;
+}
+
+function draw(keep) {
+  const t = T[state.language], answer = DATA.answers[state.answer], part = answer[state.language];
+  document.documentElement.lang = state.language; document.title = t.title;
+  document.querySelectorAll('[data-language]').forEach(b => b.setAttribute('aria-pressed', b.dataset.language === state.language));
+  const panel = el('aside', { class: `card evidence${keep ? ' open' : ''}`, 'aria-live': 'polite' }, el('button', { type: 'button', class: 'link close', onclick: () => panel.classList.remove('open') }, t.close), evidence());
+  const figure = (key, words) => el('button', { type: 'button', class: 'figure', 'data-figure': key, 'aria-pressed': key === state.figure, onclick: () => { state.figure = key; draw(true); } }, words);
+  const list = name => [el('h3', {}, t[name]), el('ul', {}, part[name].map(x => el('li', {}, sentence(x, figure))))];
+  const choose = (key) => { state.answer = key; const k = Object.keys(DATA.answers[key].bindings); state.figure = k.includes('s') && key.startsWith('1') ? 's' : { '2-unsold-stock': 'v', '3-below-cost': 'l', '4-why-sales-fell': 'p' }[key] || k[0]; draw(); };
+  const d = DATA.drafts[state.draft], dt = d[state.language], refusal = d.refusals.find(r => !/^(tr|en)[ ,]/.test(r.place) || r.place.startsWith(state.language)) || d.refusals[0];
+  const base = DATA.answers[{ 'wrong-figure': '1-late-payers', 'wrong-customer': '1-late-payers', 'no-source': '4-why-sales-fell', 'invented-cause': '4-why-sales-fell', 'silent-about-gaps': '3-below-cost', 'old-data': '2-unsold-stock' }[d.id]][state.language];
+  const spoiled = [], plain = x => sentence(x, (_, w) => w).join('');
+  if (dt.find) { const [before, after] = base.short.split(dt.find); spoiled.push(plain(before), el('mark', {}, plain(dt.put)), plain(after)); } else spoiled.push(plain(base.short));
+  const focus = document.activeElement?.dataset?.figure, y = scrollY;
+  document.getElementById('main').replaceChildren(
+    el('h1', {}, t.h1), el('p', { class: 'lead' }, t.lead(Object.fromEntries(Object.entries(DATA.counts).map(([k, v]) => [k, number(v)])))),
+    el('div', { class: 'work' },
+      el('div', {}, el('div', { class: 'questions' }, Object.entries(DATA.answers).map(([key, a]) => el('button', { type: 'button', 'aria-pressed': key === state.answer, onclick: () => choose(key) }, a[state.language].question))),
+        el('article', { class: 'card' }, el('p', { class: 'answer' }, sentence(part.short, figure)), list('actions'), list('unknown'), list('changes'),
+          el('p', { class: 'passed' }, `${t.passed} · ${t.until(day(DATA.date))}`))),
+      panel),
+    el('section', {}, el('h2', {}, t.brokenHead), el('p', { class: 'lead' }, t.broken),
+      el('div', { class: 'broken' }, el('div', { class: 'drafts' }, DATA.drafts.map((x, i) => el('button', { type: 'button', 'aria-pressed': i === state.draft, onclick: () => { state.draft = i; draw(); } }, x[state.language].title))),
+        el('div', { class: 'card spoiled', 'aria-live': 'polite' }, el('p', { class: 'lead' }, dt.told), el('p', { class: 'answer' }, spoiled),
+          el('div', { class: 'refusal' }, el('b', {}, `${t.refused}: ${RULES[state.language][d.rule]}`),
+            d.rule === 'matches' ? `${t.wrote} ${refusal.written}, ${t.but} ${lira(find(DATA.sources.slipped_total.rows, 'all').shipped)}` : null)),
+      ), el('p', { class: 'lead', style: 'margin-top:20px' }, t.limit)),
+    DATA.video ? el('section', { class: 'film' }, el('video', { controls: true, playsinline: true, preload: 'none', poster: 'omega-video.jpg', src: DATA.video }), el('div', {}, el('h2', {}, t.filmHead), el('p', { class: 'lead' }, t.film))) : null,
+    el('footer', {}, el('p', {}, t.foot), el('p', {}, el('a', { href: 'https://github.com/noitcnuf/omega-demo' }, t.code), ' · ', el('a', { href: 'https://www.linkedin.com/in/nesetozeren' }, t.who))));
+  if (focus) document.querySelector(`[data-figure="${focus}"]`)?.focus({ preventScroll: true });
+  scrollTo(0, y);
+}
+document.querySelectorAll('[data-language]').forEach(b => b.addEventListener('click', () => {
+  state.language = b.dataset.language; try { localStorage.setItem('omega-demo-language', state.language); } catch { /* storage is a convenience */ } draw();
+}));
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelector('.evidence')?.classList.remove('open'); });
+draw();
+</script>
+</body>
+</html>

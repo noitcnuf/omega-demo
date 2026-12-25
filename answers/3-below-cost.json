@@ -1,0 +1,78 @@
+{
+ "data": "d4e3917f17360c77",
+ "bindings": {
+  "n": {
+   "query": "below_cost_total",
+   "row": "all",
+   "column": "items",
+   "form": "count"
+  },
+  "d": {
+   "window": "d90",
+   "form": "count"
+  },
+  "l": {
+   "query": "below_cost_total",
+   "row": "all",
+   "column": "loss",
+   "form": "money"
+  },
+  "p": {
+   "query": "below_cost",
+   "row": 18,
+   "column": "product",
+   "form": "name",
+   "largest": "loss"
+  },
+  "c": {
+   "query": "below_cost",
+   "row": 18,
+   "column": "cost",
+   "form": "money"
+  },
+  "s": {
+   "query": "below_cost",
+   "row": 18,
+   "column": "price",
+   "form": "money"
+  },
+  "k": {
+   "query": "below_cost",
+   "row": 18,
+   "column": "sales",
+   "form": "count"
+  }
+ },
+ "tr": {
+  "question": "Zararına sattığımız ürün var mı?",
+  "short": "Evet, [[n|üç]] ürün. Son [[d|90]] günde son alış fiyatının altında satıldılar; aradaki fark [[l|40 bin TL]]. En büyüğü [[p|Shrink film]]: alış [[c|719 TL]], ortalama satış [[s|689 TL]], [[k|17]] satış.",
+  "actions": [
+   "[[p|Shrink film]] fiyatını [[c|719 TL]] üstüne çıkarın.",
+   "Öteki ürünlerin fiyatını da son alışlarına göre yenileyin."
+  ],
+  "unknown": [
+   "Satılan malın ne kadarının eski, daha ucuz alıştan kaldığı bilinmiyor; kayıtlarda parti bilgisi yok.",
+   "Nakliye ve vade maliyeti bu hesapta yok."
+  ],
+  "changes": [
+   "[[p|Shrink film]] bir sonraki alışta [[s|689 TL]] altına inerse, bugünkü fiyat zararı kapatır.",
+   "Nakliye eklenirse fark büyür."
+  ]
+ },
+ "en": {
+  "question": "Are we selling anything at a loss?",
+  "short": "Yes, [[n|three]] products. In the last [[d|90]] days they sold below their latest purchase price, by [[l|TRY 40 thousand]] in all. The largest gap is on [[p|Shrink film]]: bought at [[c|TRY 719]], sold at [[s|TRY 689]] on average, in [[k|17]] sales.",
+  "actions": [
+   "Raise the price of [[p|Shrink film]] above [[c|TRY 719]].",
+   "Set the prices of the others against their latest purchase as well."
+  ],
+  "unknown": [
+   "How much of what was sold came from older, cheaper purchases is not known: the records do not track batches.",
+   "Freight and the cost of credit are not in this figure."
+  ],
+  "changes": [
+   "If the next purchase of [[p|Shrink film]] costs less than [[s|TRY 689]], today’s price covers it.",
+   "With freight added, the gap grows."
+  ]
+ }
+}

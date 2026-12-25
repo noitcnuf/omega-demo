@@ -1,0 +1,86 @@
+{
+ "data": "d4e3917f17360c77",
+ "bindings": {
+  "p": {
+   "query": "autumn",
+   "row": "all",
+   "column": "drop_",
+   "form": "percent",
+   "of": {
+    "query": "autumn",
+    "row": "all",
+    "column": "last_year"
+   }
+  },
+  "a": {
+   "query": "autumn",
+   "row": "all",
+   "column": "last_year",
+   "form": "count"
+  },
+  "b": {
+   "query": "autumn",
+   "row": "all",
+   "column": "this_year",
+   "form": "count"
+  },
+  "q": {
+   "query": "stopped_total",
+   "row": "all",
+   "column": "last_autumn",
+   "form": "percent",
+   "of": {
+    "query": "autumn",
+    "row": "all",
+    "column": "drop_"
+   }
+  },
+  "n": {
+   "query": "stopped_total",
+   "row": "all",
+   "column": "items",
+   "form": "count"
+  },
+  "c": {
+   "query": "stopped",
+   "row": 23,
+   "column": "customer",
+   "form": "name",
+   "largest": "last_autumn"
+  },
+  "x": {
+   "query": "stopped",
+   "row": 23,
+   "column": "last_autumn",
+   "form": "count"
+  }
+ },
+ "tr": {
+  "question": "Satışlarımız neden düştü?",
+  "short": "Nedenini kayıtlar söylemiyor, yalnızca nereden düştüğünü gösteriyor. Eylül–Kasım satışı geçen yılın [[p|yüzde 29]] altında: [[a|17.883]] koliden [[b|12.684]] koliye indi. Azalışın [[q|yüzde 28]] kadarı, alımı tamamen kesen [[n|üç]] müşteriden geliyor.",
+  "actions": [
+   "Bu [[n|üç]] müşteriyi arayıp neden bıraktıklarını sorun. İlk arama [[c|Konya Market 2]] olsun: geçen sonbahar aralarında en çok alan oydu, [[x|678]] koli."
+  ],
+  "unknown": [
+   "Müşterilerin alımı neden kestiği. Fiyat, bir rakip ya da kendi satışları olabilir; kayıtlarda hiçbirinin izi yok.",
+   "Azalışın geri kalanı öteki müşterilerden geliyor. Onun nedeni de bilinmiyor."
+  ],
+  "changes": [
+   "Aranan müşteriler aynı nedeni söylerse, yapılacak iş ona göre değişir."
+  ]
+ },
+ "en": {
+  "question": "Why did our sales fall?",
+  "short": "The records do not say why. They only show where. Sales from September to November were [[p|29 percent]] below last year: down from [[a|17,883]] boxes to [[b|12,684]]. [[n|Three]] customers who stopped buying altogether account for [[q|28 percent]] of the drop.",
+  "actions": [
+   "Call these [[n|three]] and ask why they left. Start with [[c|Konya Market 2]], which bought the most of them last autumn: [[x|678]] boxes."
+  ],
+  "unknown": [
+   "Why they stopped. It could be price, a competitor or their own sales; the records show no trace of any of these.",
+   "The rest of the drop comes from the other customers. The reason for that is not known either."
+  ],
+  "changes": [
+   "If the customers give the same reason, what to do next follows from it."
+  ]
+ }
+}
