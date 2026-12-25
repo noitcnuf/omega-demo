@@ -125,7 +125,7 @@ def read(db, sql, **values):
         names = [d[0] for d in cursor.description]
         return [dict(zip(names, row)) for row in cursor]
     finally:
-        db.set_authorizer(None)
+        db.set_authorizer(lambda *_: sqlite3.SQLITE_OK)     # Python 3.10 has no way to take an authorizer off
 
 
 def run(db, name):
