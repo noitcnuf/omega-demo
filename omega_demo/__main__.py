@@ -1,4 +1,4 @@
-"""python -m omega_demo [--en]: check the answers, print them, then show what stops each spoiled draft."""
+"""python -m omega_demo [--en]: check the answers, print them, then show what stops each faulty draft."""
 import sys
 
 from .check import MARK, check
@@ -10,7 +10,7 @@ def main(language):
     db = build()
     plain = lambda text: MARK.sub(lambda m: m.group(2), text)
     heads = {'tr': ('Ne yapılabilir', 'Bilinmeyenler', 'Yanıtı ne değiştirir'), 'en': ('What can be done', 'Not known', 'What would change this')}
-    print(f'Invented company, records up to {DATA_DATE}, data {fingerprint(db)[:16]}\n')
+    print(f'Sample company, records up to {DATA_DATE}, data {fingerprint(db)[:16]}\n')
     failed = False
     for answer in answers().values():
         refusals = check(db, answer)
@@ -25,7 +25,7 @@ def main(language):
         for r in refusals:
             print('    ', *r, sep=' | ')
         print()
-    print('Spoiled drafts, each a good answer with one thing made wrong:')
+    print('Faulty drafts, each a good answer with one deliberate error:')
     for draft, answer in drafts():
         refusals = [r for r in check(db, answer) if not r.place.startswith('en' if language == 'tr' else 'tr')]
         failed |= not refusals

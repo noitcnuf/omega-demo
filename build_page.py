@@ -1,5 +1,5 @@
 """python build_page.py: writes docs/index.html, the whole demo in one file: the answers, the records behind each figure and the
-refusals of the spoiled drafts, all taken from a run of the check and not typed in."""
+refusals of the faulty drafts, all taken from a run of the check and not typed in."""
 import json
 import re
 import sys

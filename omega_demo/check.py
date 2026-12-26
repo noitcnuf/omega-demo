@@ -152,8 +152,8 @@ def largest(answer, evidence):
 
 
 @rule
-def no_invented_cause(answer, evidence):
-    """The records of this company hold what happened, never why. An answer that gives a reason has made it up."""
+def no_unsupported_cause(answer, evidence):
+    """The records of this company hold what happened, never why. A reason in an answer has no record behind it."""
     for language, place, text in texts(answer):
         word = re.search(CAUSE[language], text, re.I)
         if word:

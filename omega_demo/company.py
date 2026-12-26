@@ -1,4 +1,4 @@
-"""An invented packaging wholesaler: two years of invoices, payments, purchases and stock, made from one seed.
+"""A sample packaging wholesaler: two years of invoices, payments, purchases and stock, made from one seed.
 
 No real company, person, price or record is behind any of it. Five things are planted on purpose, so that there is something to
 find: customers whose payments slipped, customers who stopped buying, stock that no longer sells, and products whose purchase cost

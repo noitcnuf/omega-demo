@@ -6,11 +6,11 @@
 
 OMEGA is a decision support system I build. A manager asks a question about the company, and the answer comes from the company's own records. The hard part is not writing an answer. It is that a wrong figure looks exactly like a right one.
 
-OMEGA's own code stays closed, because a real company's business is all through it. This repository is a small example written from scratch to show one part of it: how a figure is tied to its records, and how a wrong answer is stopped. The company, its customers and every amount are invented.
+OMEGA's own code stays closed, because it contains a real company's business information. This repository is a small example written from scratch to show one part of it: how a figure is tied to its records, and how a wrong answer is stopped. The company, its customers and all amounts are sample data.
 
 ## What it does
 
-1. `company.py` makes an invented packaging wholesaler from a fixed seed: 1,779 invoices, 1,666 payments, 546 purchases.
+1. `company.py` makes a sample packaging wholesaler from a fixed seed: 1,779 invoices, 1,666 payments, 546 purchases.
 2. `queries.py` asks the database. The connection may only read; SQLite itself refuses a write.
 3. `recount.py` works out the same results again in plain Python, without SQL.
 4. An answer in `answers/` marks each figure and names its source: `[[s|TRY 554 thousand]]` points to one cell of one query.
@@ -24,11 +24,11 @@ OMEGA's own code stays closed, because a real company's business is all through 
 | `bound` | a figure with no source |
 | `matches` | a figure that is not the one in the records |
 | `largest` | "the largest customer" when another one is larger |
-| `no_invented_cause` | a reason the records do not hold |
+| `no_unsupported_cause` | a reason the records do not hold |
 | `says_what_it_does_not_know` | an answer that hides what is not known |
 | `same_in_both_languages` | Turkish and English that use different figures |
 
-`drafts/` holds six answers spoiled on purpose, one thing wrong in each. The tests also remove each rule in turn and check that a bad answer then gets through, so no rule is there for show.
+`drafts/` holds six answers, each with one deliberate error. The tests also remove each rule in turn and check that a faulty answer then gets through, so every rule is needed.
 
 ## Run it
 
@@ -48,6 +48,6 @@ python build_page.py           # writes docs/index.html
 
 ## Türkçe
 
-OMEGA, yöneticinin sorusunu şirketin kendi kayıtlarından yanıtlayan bir karar destek sistemi. İçinde gerçek bir şirketin işi olduğu için kodu kapalı. Bu depo, bir sayının kayda nasıl bağlandığını ve yanlış bir yanıtın nasıl durdurulduğunu göstermek için uydurma verilerle sıfırdan yazıldı. [Sayfada](https://noitcnuf.github.io/omega-demo/?lang=tr) bir sayıya dokununca arkasındaki kayıtlar açılıyor. Yanıt metinleri Claude ile yazıldı, burada canlı bir model çalışmıyor.
+OMEGA, yöneticinin sorusunu şirketin kendi kayıtlarından yanıtlayan bir karar destek sistemi. Gerçek bir şirketin iş bilgilerini içerdiği için kodu kapalı. Bu depo, bir sayının kayda nasıl bağlandığını ve hatalı bir yanıtın nasıl engellendiğini göstermek için örnek verilerle sıfırdan yazıldı. [Sayfada](https://noitcnuf.github.io/omega-demo/?lang=tr) bir sayıya dokununca dayandığı kayıtlar açılıyor. Yanıt metinleri Claude ile yazıldı, burada canlı bir model çalışmıyor.
 
 Neşet Özeren · [LinkedIn](https://www.linkedin.com/in/nesetozeren)

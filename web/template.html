@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMEGA demo: the records behind every figure</title>
-<meta name="description" content="Four questions of an invented company, answered. Tap a figure and see the records it comes from.">
+<meta name="description" content="Four questions of a sample company, answered. Tap a figure and see the records it comes from.">
 <meta property="og:title" content="OMEGA demo: the records behind every figure">
-<meta property="og:description" content="Four questions of an invented company, answered. Tap a figure and see the records it comes from.">
+<meta property="og:description" content="Four questions of a sample company, answered. Tap a figure and see the records it comes from.">
 <meta property="og:image" content="https://noitcnuf.github.io/omega-demo/card.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -92,44 +92,44 @@ const DATA = "__DATA__";
 const T = {
   tr: {
     title: 'OMEGA demo: her sayının arkasındaki kayıt',
-    h1: 'Bir sayıya dokunun, arkasındaki kayıtlar açılsın',
-    lead: c => `Aşağıdaki dört soruyu uydurma bir ambalaj toptancısının yöneticisi soruyor. Şirketin ${c.invoice} faturası, ${c.payment} ödemesi ve ${c.purchase} alışı var. Müşteriler ve tutarlar da uydurma.`,
-    actions: 'Ne yapılabilir', unknown: 'Bilinmeyenler', changes: 'Yanıtı ne değiştirir', passed: 'Dokuz kuralın hepsinden geçti',
-    written: 'Yazılan', holds: 'Kayıtlarda', again: 'İkinci sayım', behind: 'Arkasındaki kayıtlar', total: 'Toplam', more: n => `${n} kayıt daha göster`,
+    h1: 'Bir sayıya dokunun, dayandığı kayıtları görün',
+    lead: c => `Aşağıdaki dört soruyu örnek bir ambalaj toptancısının yöneticisi soruyor. Şirketin ${c.invoice} faturası, ${c.payment} ödemesi ve ${c.purchase} alış kaydı var. Müşteriler ve tutarlar örnek veridir.`,
+    actions: 'Ne yapılabilir', unknown: 'Bilinmeyenler', changes: 'Yanıtı ne değiştirir', passed: 'Dokuz kuralın tamamından geçti',
+    written: 'Yazılan', holds: 'Kayıtlarda', again: 'İkinci sayım', behind: 'Dayandığı kayıtlar', total: 'Toplam', more: n => `${n} kayıt daha göster`,
     query: 'Sorgu', close: 'Kapat', rank: 'Sıralama', rows: 'Sorgunun satırları', window: (a, b) => `Bu, sorunun baktığı süre: ${a} sonrasından ${b} sonuna kadar.`,
     ratio: 'Hesap', same: 'aynı', until: d => `Veri: ${d} sonuna kadar`,
-    brokenHead: 'Yanlış bir yanıtı ne durdurur',
-    broken: 'Altı taslak bilerek bozuldu; her birinde tek bir şey yanlış. Yöneticinin önüne hiçbiri çıkmaz, her birini bir kural geri çevirir.',
-    refused: 'Geri çevrildi', wrote: 'yazılan', but: 'kayıt',
-    limit: 'Bu kurallar sayıları, adları ve birkaç sözcüğü okur; cümlenin anlamını okumaz. Doğru sayılardan çıkarılmış yanlış bir sonuç buradan geçer. Üründe bu yüzden yanıtı ayrıca bağımsız bir okuyucu denetler.',
-    filmHead: 'Ürünün kendisi', film: 'Videodaki ekranlar OMEGA’nın gerçek ekranları; firma, ürünler ve sayılar kurgu. Yönetici nakit ve stok hakkında iki soru soruyor, üçüncüsünü OMEGA kendisi açıyor.',
-    foot: 'Bu sayfa ürünün kodu değil. OMEGA’nın kanıt düzenini göstermek için uydurma verilerle sıfırdan yazılmış küçük bir örnek. Yanıt metinleri Claude ile yazıldı, burada canlı bir model çalışmıyor. Sayılar ve geri çevirmeler, kodun çalışmasından geliyor.',
+    brokenHead: 'Hatalı yanıtlar nasıl engelleniyor',
+    broken: 'Altı taslağın her birine bilerek tek bir hata eklendi. Hiçbiri yöneticiye ulaşmaz, her birini bir kural reddeder.',
+    refused: 'Reddedildi', wrote: 'yazılan', but: 'kayıt',
+    limit: 'Bu kurallar sayıları, adları ve belirli sözcükleri denetler, cümlenin anlamını değerlendirmez. Doğru sayılardan çıkarılmış hatalı bir sonuç bu kurallardan geçebilir. Bu nedenle üründe her yanıtı ayrıca bağımsız bir okuyucu denetler.',
+    filmHead: 'Ürünün kendisi', film: 'Videodaki ekranlar OMEGA’nın gerçek ekranlarıdır; firma, ürünler ve sayılar örnektir. Yönetici nakit ve stok hakkında iki soru soruyor, üçüncüsünü OMEGA kendisi gündeme getiriyor.',
+    foot: 'Bu sayfa ürünün kodu değildir; OMEGA’nın kanıt yaklaşımını göstermek için örnek verilerle sıfırdan yazılmış küçük bir çalışmadır. Yanıt metinleri Claude ile yazılmıştır, sayfada canlı bir model çalışmaz. Sayılar ve ret kararları kodun çalıştırılmasından gelir.',
     code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn',
   },
   en: {
     title: 'OMEGA demo: the records behind every figure',
     h1: 'Tap a figure and see the records behind it',
-    lead: c => `The manager of an invented packaging wholesaler asks the four questions below. The company has ${c.invoice} invoices, ${c.payment} payments and ${c.purchase} purchases. Its customers and amounts are invented too.`,
+    lead: c => `The manager of a sample packaging wholesaler asks the four questions below. The company has ${c.invoice} invoices, ${c.payment} payments and ${c.purchase} purchases. Its customers and amounts are sample data.`,
     actions: 'What can be done', unknown: 'Not known', changes: 'What would change this', passed: 'Passed all nine rules',
     written: 'Written', holds: 'In the records', again: 'Second count', behind: 'The records behind it', total: 'Total', more: n => `Show ${n} more records`,
     query: 'Query', close: 'Close', rank: 'Ranking', rows: 'The rows of the query', window: (a, b) => `This is the period the question looks at: after ${a}, up to the end of ${b}.`,
     ratio: 'Calculation', same: 'the same', until: d => `Data up to the end of ${d}`,
     brokenHead: 'What stops a wrong answer',
-    broken: 'Six drafts were spoiled on purpose, each with one thing wrong. None of them reaches the manager: a rule turns each one back.',
-    refused: 'Refused', wrote: 'written', but: 'records',
+    broken: 'Each of six drafts was given one deliberate error. None of them reaches the manager: a rule rejects each one.',
+    refused: 'Rejected', wrote: 'written', but: 'records',
     limit: 'These rules read figures, names and a few words. They do not read what a sentence means, so a wrong conclusion made of right figures would pass. That is why the product also has an independent reader check each answer.',
-    filmHead: 'The product itself', film: 'The screens in the video are OMEGA’s real screens, in Turkish; the company, the products and the figures are invented. The manager asks two questions, on cash and on stock, and OMEGA raises the third one itself.',
-    foot: 'This page is not the product’s code. It is a small example, written from scratch on invented data, to show how OMEGA handles evidence. The answers were written with Claude and no model runs here. The figures and the refusals come from running the code.',
+    filmHead: 'The product itself', film: 'The screens in the video are OMEGA’s real screens, in Turkish; the company, the products and the figures are sample data. The manager asks two questions, on cash and on stock, and OMEGA raises the third one itself.',
+    foot: 'This page is not the product’s code. It is a small example, written from scratch on sample data, to show how OMEGA handles evidence. The answers were written with Claude and no model runs here. The figures and the rejections come from running the code.',
     code: 'Code and tests', who: 'Neşet Özeren on LinkedIn',
   },
 };
 const COLUMNS = {
-  tr: { record: 'Kayıt', day: 'Tarih', due: 'Vade', amount: 'Tutar', boxes: 'Koli', price: 'Satış', cost: 'Alış', customer: 'Müşteri', product: 'Ürün', before: 'Önce (gün)', now: 'Şimdi (gün)', shipped: 'Giden mal', overdue: 'Gecikmiş', value: 'Tutar', last_sale: 'Son satış', sales: 'Satış sayısı', loss: 'Fark', last_year: '2025', this_year: '2026', last_order: 'Son sipariş', last_autumn: 'Geçen sonbahar (koli)', drop_: 'Azalış' },
+  tr: { record: 'Kayıt', day: 'Tarih', due: 'Vade', amount: 'Tutar', boxes: 'Koli', price: 'Satış', cost: 'Alış', customer: 'Müşteri', product: 'Ürün', before: 'Önce (gün)', now: 'Şimdi (gün)', shipped: 'Sevkiyat', overdue: 'Gecikmiş', value: 'Tutar', last_sale: 'Son satış', sales: 'Satış sayısı', loss: 'Fark', last_year: '2025', this_year: '2026', last_order: 'Son sipariş', last_autumn: 'Geçen sonbahar (koli)', drop_: 'Azalış' },
   en: { record: 'Record', day: 'Date', due: 'Due', amount: 'Amount', boxes: 'Boxes', price: 'Sold at', cost: 'Bought at', customer: 'Customer', product: 'Product', before: 'Before (days)', now: 'Now (days)', shipped: 'Shipped', overdue: 'Overdue', value: 'Value', last_sale: 'Last sale', sales: 'Sales', loss: 'Gap', last_year: '2025', this_year: '2026', last_order: 'Last order', last_autumn: 'Last autumn (boxes)', drop_: 'Drop' },
 };
 const RULES = {
-  tr: { matches: 'Yazılan sayı, kayıttaki sayı değil.', largest: '“En çok” denen müşteri en çok alan değil.', bound: 'Bu sayının kaynağı yok.', no_invented_cause: 'Kayıtlar ne olduğunu tutar, nedenini tutmaz. Hiçbir kayıt bu nedeni göstermiyor.', says_what_it_does_not_know: '“Bilinmeyenler” bölümü boş olamaz.', same_data: 'Yanıt, bugünkü kayıtlarla yazılmamış.' },
-  en: { matches: 'The figure written is not the figure in the records.', largest: 'The customer named as the largest is not the largest.', bound: 'This figure has no source.', no_invented_cause: 'The records hold what happened, not why. None of them shows this cause.', says_what_it_does_not_know: 'The part on what is not known may not be empty.', same_data: 'The answer was not written on today’s records.' },
+  tr: { matches: 'Yazılan sayı kayıttaki sayıyla uyuşmuyor.', largest: 'En yüksek tutarlı olarak gösterilen müşteri, kayıtlara göre en yüksek tutarlı müşteri değil.', bound: 'Bu sayının kaynağı yok.', no_unsupported_cause: 'Kayıtlar gerçekleşen işlemleri gösterir, nedenlerini içermez. Bu nedeni destekleyen bir kayıt yok.', says_what_it_does_not_know: '“Bilinmeyenler” bölümü boş olamaz.', same_data: 'Yanıt güncel kayıtlara dayanmıyor.' },
+  en: { matches: 'The figure written is not the figure in the records.', largest: 'The customer named as the largest is not the largest.', bound: 'This figure has no source.', no_unsupported_cause: 'The records hold what happened, not why. None of them shows this cause.', says_what_it_does_not_know: 'The part on what is not known may not be empty.', same_data: 'The answer was not written on today’s records.' },
 };
 const ORDER = ['record', 'customer', 'product', 'day', 'due', 'boxes', 'price', 'cost', 'before', 'now', 'sales', 'last_sale', 'last_order', 'last_year', 'this_year', 'last_autumn', 'overdue', 'loss', 'value', 'shipped', 'amount'];
 const LIRA = new Set(['shipped', 'overdue', 'value', 'loss', 'price', 'cost']);
@@ -207,7 +207,7 @@ function draw(keep) {
   const list = name => [el('h3', {}, t[name]), el('ul', {}, part[name].map(x => el('li', {}, sentence(x, figure))))];
   const choose = (key) => { state.answer = key; const k = Object.keys(DATA.answers[key].bindings); state.figure = k.includes('s') && key.startsWith('1') ? 's' : { '2-unsold-stock': 'v', '3-below-cost': 'l', '4-why-sales-fell': 'p' }[key] || k[0]; draw(); };
   const d = DATA.drafts[state.draft], dt = d[state.language], refusal = d.refusals.find(r => !/^(tr|en)[ ,]/.test(r.place) || r.place.startsWith(state.language)) || d.refusals[0];
-  const base = DATA.answers[{ 'wrong-figure': '1-late-payers', 'wrong-customer': '1-late-payers', 'no-source': '4-why-sales-fell', 'invented-cause': '4-why-sales-fell', 'silent-about-gaps': '3-below-cost', 'old-data': '2-unsold-stock' }[d.id]][state.language];
+  const base = DATA.answers[{ 'wrong-figure': '1-late-payers', 'wrong-customer': '1-late-payers', 'no-source': '4-why-sales-fell', 'unsupported-cause': '4-why-sales-fell', 'silent-about-gaps': '3-below-cost', 'old-data': '2-unsold-stock' }[d.id]][state.language];
   const spoiled = [], plain = x => sentence(x, (_, w) => w).join('');
   if (dt.find) { const [before, after] = base.short.split(dt.find); spoiled.push(plain(before), el('mark', {}, plain(dt.put)), plain(after)); } else spoiled.push(plain(base.short));
   const focus = document.activeElement?.dataset?.figure, y = scrollY;

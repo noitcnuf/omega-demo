@@ -1,4 +1,4 @@
-"""The written answers, and the drafts that were spoiled on purpose."""
+"""The written answers, and the drafts that carry one deliberate error."""
 import copy
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ def _replace(value, find, put):
 
 
 def drafts():
-    """[(draft, the spoiled answer)]: each is a good answer with one thing made wrong."""
+    """[(draft, the faulty answer)]: each is a good answer with one deliberate error."""
     good, found = answers(), []
     for draft in json.loads((ROOT / 'drafts' / 'drafts.json').read_text(encoding='utf-8')):
         answer = copy.deepcopy(good[draft['answer']])

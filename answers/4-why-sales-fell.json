@@ -57,16 +57,16 @@
  },
  "tr": {
   "question": "Satışlarımız neden düştü?",
-  "short": "Nedenini kayıtlar söylemiyor, yalnızca nereden düştüğünü gösteriyor. Eylül–Kasım satışı geçen yılın [[p|yüzde 29]] altında: [[a|17.883]] koliden [[b|12.684]] koliye indi. Azalışın [[q|yüzde 28]] kadarı, alımı tamamen kesen [[n|üç]] müşteriden geliyor.",
+  "short": "Kayıtlar düşüşün nedenini içermiyor, yalnızca hangi müşterilerden geldiğini gösteriyor. Eylül–Kasım satışı geçen yılın aynı dönemine göre [[p|yüzde 29]] azaldı: [[a|17.883]] koliden [[b|12.684]] koliye. Azalışın [[q|yüzde 28]] kadarı, alımı tamamen durduran [[n|üç]] müşteriden geliyor.",
   "actions": [
-   "Bu [[n|üç]] müşteriyi arayıp neden bıraktıklarını sorun. İlk arama [[c|Konya Market 2]] olsun: geçen sonbahar aralarında en çok alan oydu, [[x|678]] koli."
+   "Bu [[n|üç]] müşteriyi arayarak alımı neden durdurduklarını öğrenin. İlk görüşmeyi [[c|Konya Market 2]] ile yapın: geçen sonbaharda aralarında en çok alım yapan müşteri, [[x|678]] koli."
   ],
   "unknown": [
-   "Müşterilerin alımı neden kestiği. Fiyat, bir rakip ya da kendi satışları olabilir; kayıtlarda hiçbirinin izi yok.",
-   "Azalışın geri kalanı öteki müşterilerden geliyor. Onun nedeni de bilinmiyor."
+   "Müşterilerin alımı neden durdurduğu. Fiyat, rakip veya kendi satışları etkili olmuş olabilir; kayıtlarda bunlara ilişkin bilgi yok.",
+   "Azalışın kalanı diğer müşterilerden geliyor. Bunun nedeni de bilinmiyor."
   ],
   "changes": [
-   "Aranan müşteriler aynı nedeni söylerse, yapılacak iş ona göre değişir."
+   "Görüşülen müşteriler aynı nedeni belirtirse yapılacak iş buna göre belirlenir."
   ]
  },
  "en": {

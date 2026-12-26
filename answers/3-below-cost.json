@@ -44,23 +44,23 @@
   }
  },
  "tr": {
-  "question": "Zararına sattığımız ürün var mı?",
-  "short": "Evet, [[n|üç]] ürün. Son [[d|90]] günde son alış fiyatının altında satıldılar; aradaki fark [[l|40 bin TL]]. En büyüğü [[p|Shrink film]]: alış [[c|719 TL]], ortalama satış [[s|689 TL]], [[k|17]] satış.",
+  "question": "Maliyetinin altında sattığımız ürün var mı?",
+  "short": "Evet, [[n|üç]] ürün. Son [[d|90]] günde son alış fiyatının altında satıldılar; toplam fark [[l|40 bin TL]]. En büyük fark [[p|Shrink film]] ürününde: alış [[c|719 TL]], ortalama satış [[s|689 TL]], [[k|17]] satış.",
   "actions": [
-   "[[p|Shrink film]] fiyatını [[c|719 TL]] üstüne çıkarın.",
-   "Öteki ürünlerin fiyatını da son alışlarına göre yenileyin."
+   "[[p|Shrink film]] satış fiyatını [[c|719 TL]] üzerine çıkarın.",
+   "Diğer ürünlerin fiyatlarını da son alış fiyatlarına göre güncelleyin."
   ],
   "unknown": [
-   "Satılan malın ne kadarının eski, daha ucuz alıştan kaldığı bilinmiyor; kayıtlarda parti bilgisi yok.",
-   "Nakliye ve vade maliyeti bu hesapta yok."
+   "Satılan malın ne kadarının önceki, daha ucuz alımlardan geldiği bilinmiyor; kayıtlarda parti bilgisi yok.",
+   "Nakliye ve vade maliyeti bu hesaba dahil değil."
   ],
   "changes": [
-   "[[p|Shrink film]] bir sonraki alışta [[s|689 TL]] altına inerse, bugünkü fiyat zararı kapatır.",
-   "Nakliye eklenirse fark büyür."
+   "[[p|Shrink film]] bir sonraki alımda [[s|689 TL]] altına inerse mevcut fiyat maliyeti karşılar.",
+   "Nakliye eklendiğinde fark büyür."
   ]
  },
  "en": {
-  "question": "Are we selling anything at a loss?",
+  "question": "Are we selling any product below cost?",
   "short": "Yes, [[n|three]] products. In the last [[d|90]] days they sold below their latest purchase price, by [[l|TRY 40 thousand]] in all. The largest gap is on [[p|Shrink film]]: bought at [[c|TRY 719]], sold at [[s|TRY 689]] on average, in [[k|17]] sales.",
   "actions": [
    "Raise the price of [[p|Shrink film]] above [[c|TRY 719]].",
